@@ -8,11 +8,12 @@ import SoundSpirit from "@/components/SoundSpirit";
 import MeetTheBand from "@/components/BandMember";
 import Timeline from "@/components/Timeline";
 import Vision from "@/components/Vision";
-import ValueProp from "@/components/ValueProp";
 import CTA from "@/components/CTA";
 import CustomCursor from "@/components/CustomCursor";
 import AudioToggle from "@/components/AudioToggle";
 import ScrollIndicator from "@/components/ScrollIndicator";
+import Footer from "@/components/Footer";
+import NomadSpirit from "@/components/NomadSpirit";
 
 const LoadingScreen = () => {
   return (
@@ -20,7 +21,7 @@ const LoadingScreen = () => {
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 1.5, ease: "easeInOut" }}
-      className="fixed inset-0 z-[100] bg-background flex flex-col items-center justify-center gap-12"
+      className="fixed inset-0 z-[100] bg-[#0E0E12] flex flex-col items-center justify-center gap-12"
     >
       <div className="relative">
         <motion.h1
@@ -59,24 +60,27 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="relative bg-background">
-      <AnimatePresence>
-        {isLoading && <LoadingScreen />}
+    <main className="relative bg-[#0E0E12]">
+      <AnimatePresence mode="wait">
+        {isLoading && <LoadingScreen key="loading" />}
       </AnimatePresence>
 
       <ScrollIndicator />
       <CustomCursor />
       <AudioToggle />
       <Navbar />
-      
+
       <div className={isLoading ? "h-screen overflow-hidden" : ""}>
         <Hero />
+        <div id="nomad-spirit">
+          <NomadSpirit />
+        </div>
         <SoundSpirit />
         <MeetTheBand />
         <Timeline />
         <Vision />
-        <ValueProp />
         <CTA />
+        <Footer />
       </div>
     </main>
   );

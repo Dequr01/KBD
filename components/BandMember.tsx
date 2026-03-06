@@ -4,86 +4,92 @@ import { motion } from "framer-motion";
 
 interface MemberProps {
   name: string;
+  urduName: string;
   role: string;
+  urduRole: string;
   intro: string;
   achievements: string[];
   goal: string;
   index: number;
 }
 
-const Member = ({ name, role, intro, achievements, goal, index }: MemberProps) => {
+const Member = ({ name, urduName, role, urduRole, intro, achievements, goal, index }: MemberProps) => {
   const isEven = index % 2 === 0;
 
   return (
-    <section className={`py-24 px-6 md:px-12 ${isEven ? "bg-background" : "bg-secondary-bg"}`}>
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-16 overflow-hidden">
+    <section className={`py-32 px-6 md:px-12 ${isEven ? "bg-[#0E0E12]" : "bg-[#14141A]"}`}>
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-24">
         {/* Profile Content */}
         <motion.div
           initial={{ opacity: 0, x: isEven ? -50 : 50 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 1, ease: "easeOut" }}
+          transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
           className={`w-full md:w-3/5 space-y-12 ${!isEven && "md:order-2"}`}
         >
-          <div className="space-y-4">
-            <h3 className="text-sm md:text-base font-body text-nomad-gold uppercase tracking-[0.4em] mb-2">
-              The {role.split(" & ")[0]}
+          <div className="space-y-6">
+            <h3 className="text-sm md:text-lg font-heading text-nomad-gold/60 mb-2" dir="rtl">
+              {urduRole.split(" اور ")[0]}
             </h3>
-            <h2 className="text-4xl md:text-6xl font-heading tracking-widest text-text-primary uppercase flex flex-col gap-2">
-              {name}
-              <span className="h-0.5 w-24 bg-nomad-gold/80 mt-2" />
-            </h2>
-            <p className="text-nomad-gold/70 font-body text-xs md:text-sm uppercase tracking-widest">
-              ({role})
+            <div className="space-y-4">
+              <h2 className="text-4xl md:text-8xl font-heading tracking-widest text-white/95 uppercase leading-none">
+                {name}
+              </h2>
+              <h2 className="text-2xl md:text-4xl font-heading text-nomad-gold/80" dir="rtl">
+                {urduName}
+              </h2>
+              <motion.div
+                initial={{ width: 0 }}
+                whileInView={{ width: 100 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1, delay: 0.5 }}
+                className="h-[1px] bg-nomad-gold/40"
+              />
+            </div>
+            <p className="text-nomad-gold/40 font-body text-[10px] uppercase tracking-[0.4em]">
+              {role}
             </p>
           </div>
 
-          <p className="text-lg md:text-xl text-text-secondary leading-relaxed tracking-wide font-body italic">
+          <p className="text-xl md:text-2xl text-white/70 leading-relaxed tracking-wide font-heading italic font-light">
             "{intro}"
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-            <div className="space-y-6">
-              <h4 className="text-nomad-gold font-heading tracking-widest text-lg uppercase flex items-center gap-3">
-                <span className="w-8 h-[1px] bg-nomad-gold/40" />
-                Key Achievements
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 pt-8">
+            <div className="space-y-8">
+              <h4 className="text-nomad-gold font-body tracking-[0.3em] text-[10px] uppercase flex items-center gap-4">
+                <span className="w-12 h-[1px] bg-nomad-gold/20" />
+                Spotlight Achievements
               </h4>
-              <ul className="space-y-4">
+              <ul className="space-y-5">
                 {achievements.map((ach, i) => (
-                  <li key={i} className="flex gap-4 text-text-secondary font-body text-sm leading-relaxed tracking-wide">
-                    <span className="text-nomad-gold font-heading">•</span>
+                  <li key={i} className="flex gap-4 text-white/40 font-body text-[13px] leading-relaxed tracking-wider">
+                    <span className="text-nomad-gold">•</span>
                     {ach}
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="space-y-6">
-              <h4 className="text-nomad-gold font-heading tracking-widest text-lg uppercase flex items-center gap-3">
-                <span className="w-8 h-[1px] bg-nomad-gold/40" />
-                5-Year Goal
-              </h4>
-              <p className="text-text-secondary font-body text-sm leading-relaxed tracking-wide">
-                {goal}
-              </p>
-            </div>
           </div>
         </motion.div>
 
-        {/* Placeholder for Member Image/Visual */}
+        {/* Member Visual Block */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 1.2, ease: "easeOut" }}
-          className={`w-full md:w-2/5 aspect-[4/5] glass relative group overflow-hidden ${!isEven && "md:order-1"}`}
+          transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
+          className={`w-full md:w-2/5 aspect-[3/4] glass relative group overflow-hidden ${!isEven && "md:order-1"}`}
         >
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60 z-10" />
-          <div className="absolute inset-0 flex items-center justify-center">
-             <div className="text-nomad-gold/20 text-6xl font-heading rotate-[-45deg] select-none tracking-[0.5em] group-hover:scale-110 transition-transform duration-700">
-               {name.split(" ")[0]}
-             </div>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0E0E12] via-transparent to-transparent opacity-60 z-10" />
+          <div className="absolute inset-0 flex items-center justify-center opacity-10 group-hover:opacity-20 transition-opacity duration-1000">
+            <div className="text-nomad-gold text-8xl md:text-[10rem] font-heading rotate-[-45deg] select-none tracking-tighter">
+              {name.split(" ")[0][0]}
+            </div>
           </div>
-          <div className="absolute inset-0 border-[20px] border-background/20 group-hover:border-nomad-gold/10 transition-all duration-700 pointer-events-none" />
+          <div className="absolute inset-0 border-[1px] border-nomad-gold/10 group-hover:border-nomad-gold/30 transition-all duration-1000 pointer-events-none" />
+
+          <div className="absolute inset-0 bg-nomad-gold/5 opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
         </motion.div>
       </div>
     </section>
@@ -94,64 +100,86 @@ const MeetTheBand = () => {
   const members = [
     {
       name: 'Salman "Sallu"',
-      role: "Management & Rhythm Guitar",
+      urduName: "سلمان 'سلو'",
+      role: "Founder & Logistics",
+      urduRole: "بانی اور لاجسٹکس",
       intro:
-        "Salman is the visionary founder, managing the band's logistics and acting as the external point of contact. A self-taught guitarist, he formed Khanabadoosh to fulfill his dream of creating healing music.",
+        "The visionary anchor who transformed a dream into a collective reality, weaving logistics into the rhythm of the nomadic soul.",
       achievements: [
-        "Successfully recruited the core lineup",
-        "Oversees band finances",
-        "Ensures smooth operations",
+        "Architect of the band's core lineup",
+        "Guardian of the Khanabadoosh mission",
+        "External voice of the tribe",
       ],
-      goal: "Establish Khanabadoosh as an international brand, with ambitious tours in the UK and Canada, expanding our global footprint.",
+      goal: "",
     },
     {
       name: 'Shehryar "Sheryq"',
-      role: "Lead Vocals & Production",
+      urduName: "شہریار 'شیریق'",
+      role: "Creative Director & Voice",
+      urduRole: "تخلیقی ہدایت کار اور آواز",
       intro:
-        "Sheryq is the band's creative core, a multi-instrumentalist and lead vocalist. Despite his background as a dental student, his true passion lies in music, where he serves as the musical director and lead producer.",
+        "A multi-instrumentalist whose voice bridges the gap between raw emotion and cinematic production.",
       achievements: [
-        "Produced numerous compelling demos",
-        "Established the band's unique creative direction",
-        "Founding member of CMS",
+        "Mastermind of our signature sound",
+        "Defined the creative narrative",
+        "Producer of the nomadic soundscapes",
       ],
-      goal: "Transition from dentistry to a full-time music career, embarking on global tours while consistently maintaining high production standards for our sound.",
+      goal: "",
     },
     {
       name: 'Mamoon "Momi"',
-      role: "Drums & Social Media",
+      urduName: "مامون 'مومی'",
+      role: "Rhythm & Community",
+      urduRole: "تال اور کمیونٹی",
       intro:
-        "Mamoon, affectionately known as 'Momi,' is the rhythmic heartbeat of Khanabadoosh and our social media maestro. A self-taught drummer, his diverse background in Jazz fusion, R&B, and Indie sub-genres gives our sound its distinct groove.",
+        "The heartbeat of the tribe, blending Jazz fusion and Indie grooves to anchor our spiritual journey.",
       achievements: [
-        "Trained under the renowned Salman Albert",
-        "Provides the band with a dedicated rehearsal and recording space",
+        "Architect of the rehearsal sanctuary",
+        "Social media storyteller",
+        "Master of the nomadic groove",
       ],
-      goal: "Consistently release groundbreaking new music, lead successful tours across the continent, and cultivate a vibrant, dedicated community around Khanabadoosh.",
+      goal: "",
     },
     {
       name: 'Shariq "Shaqa"',
-      role: "Bass & Live Shows",
+      urduName: "شارق 'شاقہ'",
+      role: "Foundational Bass",
+      urduRole: "بنیادی باس",
       intro:
-        "Shariq, or 'Shaqa,' lays down the foundational basslines that define our sound and coordinates our electrifying live performances. Transitioning from guitar to bass, he specialized in Hard Rock, Funk, and Indie Pop, bringing a rich tapestry of genres to the band.",
+        "Providing the deep, resonant frequencies that hold the collective spirit together during live rituals.",
       achievements: [
-        "Elevated from a session player to a permanent member",
-        "Provides a 'tight' groove that enriches Khanabadoosh's original compositions",
+        "Master of the tight, emotive groove",
+        "Coordinator of live performances",
+        "Specialist in genre-bending basslines",
       ],
-      goal: "Grow with Khanabadoosh until the band achieves global recognition and rockstar status, sharing our music with the world.",
+      goal: "",
     },
   ];
 
   return (
     <div id="meet-the-band" className="overflow-hidden">
-      <div className="bg-background py-24 text-center">
+      <div className="bg-[#0E0E12] py-32 text-center space-y-4">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-4xl md:text-5xl font-heading tracking-widest text-nomad-gold uppercase"
+          className="text-sm md:text-lg font-heading text-nomad-gold mb-2"
+          dir="rtl"
         >
-          The Architects of Sound
+          ہمارا ٹولہ
         </motion.h2>
-        <div className="w-24 h-0.5 bg-nomad-gold/50 mx-auto mt-6" />
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-[10px] md:text-xs uppercase tracking-[0.5em] text-nomad-gold/60"
+        >
+          The Tribe
+        </motion.h2>
+        <h3 className="text-4xl md:text-7xl font-heading text-white/95 uppercase tracking-widest leading-none">
+          Architects of Sound
+        </h3>
+        <div className="w-24 h-[1px] bg-nomad-gold/30 mx-auto mt-8" />
       </div>
       {members.map((member, index) => (
         <Member key={index} {...member} index={index} />
