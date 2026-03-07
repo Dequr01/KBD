@@ -8,45 +8,56 @@ const SoundSpirit = () => {
     {
       title: "Our Mission",
       urduTitle: "ہمارا مقصد",
-      content: "To create a sonic sanctuary where every note acts as a bridge between the physical and the infinite.",
+      roman: "Hamara Maqsad",
+      description: "Fostering authentic connections through soulful, contemporary music.",
+      icon: "✨",
+    },
+    {
+      title: "The Sound",
+      urduTitle: "آواز",
+      roman: "Awaaz",
+      description: "A compelling blend of Indie Rock, Pop, and contemporary grooves.",
+      icon: "🎸",
     },
     {
       title: "The Vibe",
       urduTitle: "فضا",
-      content: "Dark cinematic textures blended with slow ambient motion and nomadic symbolism.",
+      roman: "Fiza",
+      description: "Atmospheric, spiritual, and cinematically nomadic.",
+      icon: "🌌",
     },
     {
-      title: "Influences",
-      urduTitle: "اثرات",
-      content: "Indie rock foundations meeting emotional storytelling and modern electronic pulses.",
-    },
-    {
-      title: "Our Sound",
+      title: "Our Sound", // This was "Our Sound" in the original, but the instruction snippet had it as an orphaned object. Re-integrating it as the fourth card.
       urduTitle: "ہماری آواز",
-      content: "A hauntingly beautiful fusion of raw instrumental energy and ethereal production.",
+      roman: "Hamari Awaaz", // Added roman for this card
+      description: "A hauntingly beautiful fusion of raw instrumental energy and ethereal production.", // Renamed 'content' to 'description' for consistency
+      icon: "🎶", // Added an icon for consistency
     },
   ];
 
   return (
     <section id="sound-spirit" className="relative py-32 px-6 md:px-12 bg-[#0E0E12] overflow-hidden">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-24 space-y-4">
+        <div className="text-center mb-32 space-y-4">
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="text-sm md:text-lg font-heading text-nomad-gold mb-2"
+            className="text-nomad-gold/60 font-heading text-xl mb-2"
             dir="rtl"
           >
             آواز اور روح
           </motion.h2>
+          <p className="text-[10px] text-nomad-gold/30 lowercase tracking-[0.8em] font-body opacity-60 pb-4">
+            Rooh aur Awaaz
+          </p>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-[10px] md:text-xs uppercase tracking-[0.5em] text-nomad-gold/60"
           >
-            The Sound
+            The Sound & Spirit
           </motion.h2>
           <h3 className="text-4xl md:text-7xl font-heading text-white/95 uppercase tracking-widest leading-none">
             Identity & Essence
@@ -63,15 +74,25 @@ const SoundSpirit = () => {
               <div className="flex items-center justify-center w-8 h-8 rounded-full border border-nomad-gold/20 text-nomad-gold/60 text-[10px] uppercase font-body mb-8">
                 0{index + 1}
               </div>
-              <h4 className="text-xl font-heading text-nomad-gold/60 mb-1" dir="rtl">
-                {card.urduTitle}
-              </h4>
-              <h3 className="text-lg md:text-2xl font-heading tracking-widest text-nomad-gold uppercase mb-6">
-                {card.title}
-              </h3>
-              <p className="text-white/40 leading-relaxed tracking-wide font-body text-[13px] italic font-light">
-                {card.content}
-              </p>
+              <div className="space-y-6">
+                <div className="space-y-2">
+                  <p className="text-nomad-gold/60 font-heading text-lg" dir="rtl">
+                    {card.urduTitle}
+                  </p>
+                  <p className="text-[9px] text-nomad-gold/30 lowercase tracking-[0.3em] font-body opacity-60">
+                    {card.roman}
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  <h3 className="text-xl font-heading tracking-widest text-white/90 uppercase">
+                    {card.title}
+                  </h3>
+                  <div className="w-8 h-[1px] bg-nomad-gold/20" />
+                </div>
+                <p className="text-white/40 leading-relaxed tracking-wide font-body text-sm italic font-light">
+                  {card.description}
+                </p>
+              </div>
             </GlassCard>
           ))}
         </div>

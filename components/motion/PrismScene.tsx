@@ -19,18 +19,23 @@ const Prism = () => {
     return (
         <Float speed={2} rotationIntensity={0.5} floatIntensity={0.5}>
             <mesh ref={meshRef}>
-                <icosahedronGeometry args={[2, 0]} />
+                <icosahedronGeometry args={[2, 3]} />
                 <MeshDistortMaterial
                     color="#C89B3C"
-                    speed={2}
-                    distort={0.3}
+                    speed={3}
+                    distort={0.4}
                     radius={1}
-                    metalness={0.9}
-                    roughness={0.1}
+                    metalness={0.2}
+                    roughness={0.05}
+                    transmission={0.9}
+                    thickness={1.5}
+                    ior={1.5}
+                    clearcoat={1}
+                    clearcoatRoughness={0.1}
                     emissive="#C89B3C"
-                    emissiveIntensity={0.2}
+                    emissiveIntensity={0.1}
                     transparent
-                    opacity={0.8}
+                    opacity={0.9}
                 />
             </mesh>
         </Float>
@@ -38,13 +43,17 @@ const Prism = () => {
 };
 
 const NomadDust = () => {
-    const count = 1000;
+    const count = 2000;
     const positions = useMemo(() => {
         const pos = new Float32Array(count * 3);
+        const radius = 20;
         for (let i = 0; i < count; i++) {
-            pos[i * 3] = (Math.random() - 0.5) * 15;
-            pos[i * 3 + 1] = (Math.random() - 0.5) * 15;
-            pos[i * 3 + 2] = (Math.random() - 0.5) * 15;
+            const theta = THREE.MathUtils.randFloat(0, Math.PI * 2);
+            const phi = THREE.MathUtils.randFloat(0, Math.PI);
+            const r = THREE.MathUtils.randFloat(0, radius);
+            pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+            pos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+            pos[i * 3 + 2] = r * Math.cos(phi);
         }
         return pos;
     }, []);
@@ -52,7 +61,8 @@ const NomadDust = () => {
     const pointsRef = useRef<THREE.Points>(null);
     useFrame((state) => {
         if (!pointsRef.current) return;
-        pointsRef.current.rotation.y = state.clock.getElapsedTime() * 0.05;
+        pointsRef.current.rotation.y = state.clock.getElapsedTime() * 0.03;
+        pointsRef.current.position.y = Math.sin(state.clock.getElapsedTime() * 0.5) * 0.5;
     });
 
     return (
@@ -64,11 +74,12 @@ const NomadDust = () => {
                 />
             </bufferGeometry>
             <pointsMaterial
-                size={0.02}
+                size={0.03}
                 color="#C89B3C"
                 transparent
-                opacity={0.4}
+                opacity={0.3}
                 sizeAttenuation
+                blending={THREE.AdditiveBlending}
             />
         </points>
     );
@@ -77,11 +88,13 @@ const NomadDust = () => {
 const PrismScene = () => {
     return (
         <div className="absolute inset-0 z-0">
-            <Canvas shadows dpr={[1, 2]}>
+            <Canvas shadows dpr={[1, 2]} gl={{ antialias: true, alpha: true }}>
                 <PerspectiveCamera makeDefault position={[0, 0, 8]} fov={50} />
-                <ambientLight intensity={0.5} />
-                <pointLight position={[10, 10, 10]} intensity={1.5} color="#C89B3C" />
-                <pointLight position={[-10, -10, -10]} intensity={1} color="#E63946" />
+                <ambientLight intensity={0.4} />
+                <pointLight position={[10, 10, 10]} intensity={2} color="#C89B3C" />
+                <pointLight position={[-10, -10, 5]} intensity={1.5} color="#C89B3C" />
+                <pointLight position={[0, 0, -5]} intensity={1} color="#E63946" />
+                <spotLight position={[0, 10, 0]} angle={0.3} penumbra={1} intensity={2} decay={2} color="#C89B3C" />
 
                 <Prism />
                 <NomadDust />

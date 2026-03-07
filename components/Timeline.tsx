@@ -16,24 +16,28 @@ const Timeline = () => {
     {
       title: "Creative Flux",
       urdu: "تخلیقی بہاؤ",
+      roman: "Takhleeqi Bahao",
       content:
         "One song finalized, another recorded, and several in the nomadic production pipeline, showcasing our continuous flow.",
     },
     {
       title: "Live Rituals",
       urdu: "براہِ راست تقریبات",
+      roman: "Baraye Rast Taqreebat",
       content:
         'Building stage aura through Battle of the Bands and independent gigs across the city, connecting soul to soul.',
     },
     {
       title: "The Backbone",
       urdu: "بنیادی ستون",
+      roman: "Bunyadi Sutoon",
       content:
         "Defined internal tribe roles—management, production, and social storytelling—ensuring an anchored nomadic spirit.",
     },
     {
       title: "Ascension",
       urdu: "بلندی کا سفر",
+      roman: "Bulandi ka Safar",
       content:
         "Staking our claim in the indie landscape, driven by raw talent, shared vision, and deep strategic roots.",
     },
@@ -87,9 +91,14 @@ const Timeline = () => {
               >
                 {/* Content Card */}
                 <div className="w-[42%] space-y-6">
-                  <h4 className="text-xl font-heading text-nomad-gold/60 mb-1" dir="rtl">
-                    {milestone.urdu}
-                  </h4>
+                  <div className="space-y-1">
+                    <h4 className="text-xl font-heading text-nomad-gold/60 mb-1" dir="rtl">
+                      {milestone.urdu}
+                    </h4>
+                    <p className="text-[9px] text-nomad-gold/30 lowercase tracking-[0.3em] font-body opacity-60">
+                      {milestone.roman}
+                    </p>
+                  </div>
                   <h3 className="text-2xl md:text-3xl font-heading tracking-widest text-white/90 uppercase">
                     {milestone.title}
                   </h3>

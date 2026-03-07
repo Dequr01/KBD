@@ -7,13 +7,14 @@ interface MemberProps {
   urduName: string;
   role: string;
   urduRole: string;
+  romanRole: string;
   intro: string;
   achievements: string[];
   goal: string;
   index: number;
 }
 
-const Member = ({ name, urduName, role, urduRole, intro, achievements, goal, index }: MemberProps) => {
+const Member = ({ name, urduName, role, urduRole, romanRole, intro, achievements, goal, index }: MemberProps) => {
   const isEven = index % 2 === 0;
 
   return (
@@ -28,9 +29,14 @@ const Member = ({ name, urduName, role, urduRole, intro, achievements, goal, ind
           className={`w-full md:w-3/5 space-y-12 ${!isEven && "md:order-2"}`}
         >
           <div className="space-y-6">
-            <h3 className="text-sm md:text-lg font-heading text-nomad-gold/60 mb-2" dir="rtl">
-              {urduRole.split(" اور ")[0]}
-            </h3>
+            <div className="space-y-1">
+              <h3 className="text-sm md:text-lg font-heading text-nomad-gold/60" dir="rtl">
+                {urduRole.split(" اور ")[0]}
+              </h3>
+              <p className="text-[9px] text-nomad-gold/30 lowercase tracking-[0.3em] font-body opacity-60">
+                {romanRole}
+              </p>
+            </div>
             <div className="space-y-4">
               <h2 className="text-4xl md:text-8xl font-heading tracking-widest text-white/95 uppercase leading-none">
                 {name}
@@ -103,12 +109,13 @@ const MeetTheBand = () => {
       urduName: "سلمان 'سلو'",
       role: "Founder & Logistics",
       urduRole: "بانی اور لاجسٹکس",
+      romanRole: "baani aur logistics",
       intro:
-        "The visionary anchor who transformed a dream into a collective reality, weaving logistics into the rhythm of the nomadic soul.",
+        "The visionary anchor driving professional excellence and operational harmony within the nomadic soul.",
       achievements: [
-        "Architect of the band's core lineup",
+        "Architect of the band's core professional framework",
         "Guardian of the Khanabadoosh mission",
-        "External voice of the tribe",
+        "Primary point of contact for strategic growth",
       ],
       goal: "",
     },
@@ -117,12 +124,13 @@ const MeetTheBand = () => {
       urduName: "شہریار 'شیریق'",
       role: "Creative Director & Voice",
       urduRole: "تخلیقی ہدایت کار اور آواز",
+      romanRole: "takhleeqi hidayat kar aur awaaz",
       intro:
-        "A multi-instrumentalist whose voice bridges the gap between raw emotion and cinematic production.",
+        "A multi-instrumentalist whose voice bridges raw Pakistani roots with cinematic global production standards.",
       achievements: [
-        "Mastermind of our signature sound",
-        "Defined the creative narrative",
-        "Producer of the nomadic soundscapes",
+        "Mastermind of our signature distinctive sound",
+        "Defined the creative narrative for international reach",
+        "Producer of soulful contemporary grooves",
       ],
       goal: "",
     },
@@ -131,12 +139,13 @@ const MeetTheBand = () => {
       urduName: "مامون 'مومی'",
       role: "Rhythm & Community",
       urduRole: "تال اور کمیونٹی",
+      romanRole: "taal aur community",
       intro:
-        "The heartbeat of the tribe, blending Jazz fusion and Indie grooves to anchor our spiritual journey.",
+        "The heartbeat of the tribe, blending professional discipline with Jazz fusion and Indie grooves.",
       achievements: [
-        "Architect of the rehearsal sanctuary",
-        "Social media storyteller",
-        "Master of the nomadic groove",
+        "Architect of the band's interactive sanctuary",
+        "Social media storyteller and community builder",
+        "Master of the professional rhythmic groove",
       ],
       goal: "",
     },
@@ -145,12 +154,13 @@ const MeetTheBand = () => {
       urduName: "شارق 'شاقہ'",
       role: "Foundational Bass",
       urduRole: "بنیادی باس",
+      romanRole: "bunyadi bass",
       intro:
-        "Providing the deep, resonant frequencies that hold the collective spirit together during live rituals.",
+        "Providing the deep, professional frequencies that ground our spiritual journey in technical excellence.",
       achievements: [
-        "Master of the tight, emotive groove",
-        "Coordinator of live performances",
-        "Specialist in genre-bending basslines",
+        "Master of tight, emotive, and professional grooves",
+        "Coordinator of live performance logistics",
+        "Specialist in genre-bending technical basslines",
       ],
       goal: "",
     },

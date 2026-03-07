@@ -54,28 +54,32 @@ const Hero = () => {
       <div className="relative z-10 max-w-6xl w-full text-center px-6">
         <div ref={contentRef} className="space-y-6">
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 3, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col items-center"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.8, duration: 1.5 }}
+            className="space-y-4"
           >
-            {/* Urdu Title */}
-            <h1 className="text-6xl md:text-[12rem] font-heading text-nomad-gold drop-shadow-[0_0_60px_rgba(200,155,60,0.3)] mb-4 select-none leading-none" dir="rtl">
+            <h1 className="text-6xl md:text-9xl font-heading tracking-widest text-white/95 uppercase leading-none select-none drop-shadow-[0_0_30px_rgba(200,155,60,0.15)]">
               خانہ بدوش
             </h1>
+            <div className="flex flex-col items-center gap-2">
+              <h2 className="text-[10px] md:text-xs uppercase tracking-[0.8em] text-nomad-gold/80 font-body select-none">
+                KHANABADOOSH
+              </h2>
+              <div className="w-12 h-[1px] bg-nomad-gold/40 my-2" />
+              <p className="text-[10px] md:text-xs text-nomad-gold/60 uppercase tracking-[0.4em] font-body select-none">
+                Rooh ka Safar &bull; Rooh ka Sound
+              </p>
+            </div>
+          </motion.div>
 
-            {/* English Title */}
-            <h2
-              ref={titleRef}
-              className="text-xl md:text-3xl font-heading tracking-[1em] md:tracking-[1.5em] uppercase text-nomad-gold/80 mr-[-1em] md:mr-[-1.5em] mb-8"
-            >
-              KHANABADOOSH
-            </h2>
-
-            <div className="w-12 h-[1px] bg-nomad-gold/30 mb-8" />
-
-            {/* Subtitle */}
-            <p className="max-w-xl text-sm md:text-lg font-body tracking-[0.3em] text-fog-silver/70 leading-relaxed uppercase">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.2, duration: 1 }}
+            className="max-w-xl mx-auto space-y-6"
+          >
+            <p className="text-sm md:text-lg text-white/50 font-heading tracking-widest uppercase leading-relaxed">
               Music for the soul that has no fixed abode.
             </p>
           </motion.div>

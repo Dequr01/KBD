@@ -7,18 +7,21 @@ const Vision = () => {
     {
       title: "Debut Phase",
       urduTitle: "آغاز",
+      romanTitle: "Aaghaz",
       content:
         'Manifesting our signature sonic landscape through a debut collection that anchors the nomadic spirit in digital archives.',
     },
     {
       title: "Touring Phase",
       urduTitle: "سفرِ موسیقی",
+      romanTitle: "Safar-e-Mauseeqi",
       content:
         "Extending the nomadic borders. Bringing our sound ceremonies to platforms across Pakistan, the UK, and Canada.",
     },
     {
       title: "Global Phase",
       urduTitle: "عالمی پہچان",
+      romanTitle: "Alami Pehchan",
       content:
         "Building a borderless sanctuary. Establishing Khanabadoosh as a global heartbeat for those who find home in music.",
     },
@@ -58,19 +61,24 @@ const Vision = () => {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              animate={{ y: [0, -10, 0] }}
+              animate={{ y: [0, -15, 0] }}
               transition={{
                 opacity: { duration: 1.5, delay: index * 0.2 },
-                y: { duration: 4, repeat: Infinity, ease: "easeInOut", delay: index * 0.5 }
+                y: { duration: 6, repeat: Infinity, ease: "easeInOut", delay: index * 0.5 }
               }}
               className="glass p-12 border border-nomad-gold/5 space-y-8 flex flex-col items-center text-center group transition-all duration-700 hover:border-nomad-gold/20"
             >
               <div className="text-[10px] font-body text-nomad-gold/40 uppercase tracking-[0.4em]">
                 0{index + 1}
               </div>
-              <h4 className="text-xl font-heading text-nomad-gold/60 mb-1" dir="rtl">
-                {phase.urduTitle}
-              </h4>
+              <div className="space-y-1">
+                <h4 className="text-xl font-heading text-nomad-gold/60" dir="rtl">
+                  {phase.urduTitle}
+                </h4>
+                <p className="text-[9px] text-nomad-gold/30 lowercase tracking-[0.3em] font-body opacity-60">
+                  {phase.romanTitle}
+                </p>
+              </div>
               <h3 className="text-lg md:text-3xl font-heading tracking-widest text-white/90 uppercase group-hover:text-nomad-gold transition-colors duration-700 leading-tight">
                 {phase.title}
               </h3>
