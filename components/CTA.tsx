@@ -8,7 +8,7 @@ const CTA = () => {
     <section id="contact" className="relative py-32 px-6 md:px-12 bg-[#0E0E12] overflow-hidden">
       {/* Background Spotlight */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full pointer-events-none opacity-20">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-nomad-gold/10 blur-[150px] rounded-full" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(200, 155, 60, 0.2) 0%, transparent 70%)' }} />
       </div>
 
       <div className="max-w-4xl mx-auto relative z-10 text-center space-y-16">
@@ -17,7 +17,7 @@ const CTA = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-sm md:text-lg font-heading text-nomad-gold mb-2"
+            className="text-sm md:text-lg font-heading text-nomad-gold mb-2 hover-glow-white cursor-none"
             dir="rtl"
           >
             ہم سے رابطہ کریں
@@ -26,7 +26,7 @@ const CTA = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-[10px] md:text-xs uppercase tracking-[0.5em] text-nomad-gold/60"
+            className="text-[10px] md:text-xs uppercase tracking-[0.5em] text-nomad-gold/60 hover-glow-white cursor-none"
           >
             The Connection
           </motion.h2>
@@ -35,7 +35,7 @@ const CTA = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="text-5xl md:text-9xl font-heading tracking-widest text-white/95 uppercase leading-none"
+            className="text-5xl md:text-9xl font-heading tracking-widest text-white/95 uppercase leading-none hover-glow-gold cursor-none"
           >
             Join the Journey
           </motion.h3>
@@ -45,7 +45,7 @@ const CTA = () => {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.4, duration: 2 }}
-              className="text-4xl md:text-7xl font-heading text-nomad-gold/80 pt-4"
+              className="text-4xl md:text-7xl font-heading text-nomad-gold/80 pt-4 hover-glow-white cursor-none"
               dir="rtl"
             >
               سفر کا حصہ بنیں
@@ -56,7 +56,7 @@ const CTA = () => {
           </div>
           <div className="w-16 h-[1px] bg-nomad-gold/30 mx-auto mt-8" />
           <p className="max-w-2xl mx-auto text-lg md:text-xl text-white/40 leading-relaxed tracking-wide font-heading italic font-light pt-8">
-            "We seek a passionate and experienced manager to collaborate with us. Help Khanabadoosh reach new heights, drive our marketing, and unlock new soulful opportunities."
+            "We seek a partner in this journey. A management that understands the nomadic soul and is ready to take this sound to the global stage."
           </p>
         </div>
 
@@ -76,9 +76,6 @@ const CTA = () => {
               <span className="text-[9px] text-nomad-gold/80" dir="rtl">
                 واٹس ایپ پر رابطہ کریں
               </span>
-              <span className="text-[8px] text-nomad-gold/40 lowercase tracking-widest font-body">
-                whatsapp karein
-              </span>
             </div>
           </a>
           <a
@@ -93,9 +90,6 @@ const CTA = () => {
             <div className="relative z-10 flex flex-col items-center opacity-0 group-hover:opacity-100 transition-all duration-700">
               <span className="text-[9px] text-white/80" dir="rtl">
                 ای میل بھیجیں
-              </span>
-              <span className="text-[8px] text-white/40 lowercase tracking-widest font-body">
-                email bhejein
               </span>
             </div>
           </a>

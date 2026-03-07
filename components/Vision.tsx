@@ -35,7 +35,7 @@ const Vision = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-sm md:text-lg font-heading text-nomad-gold mb-2"
+            className="text-sm md:text-lg font-heading text-nomad-gold mb-2 hover-glow-white cursor-none"
             dir="rtl"
           >
             مستقبل کا وژن
@@ -44,11 +44,11 @@ const Vision = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-[10px] md:text-xs uppercase tracking-[0.5em] text-nomad-gold/60"
+            className="text-[10px] md:text-xs uppercase tracking-[0.5em] text-nomad-gold/60 hover-glow-white cursor-none"
           >
             The Future
           </motion.h2>
-          <h3 className="text-4xl md:text-7xl font-heading text-white/95 uppercase tracking-widest leading-none">
+          <h3 className="text-4xl md:text-7xl font-heading text-white/95 uppercase tracking-widest leading-none hover-glow-gold cursor-none">
             Vision for the Tribe
           </h3>
           <div className="w-24 h-[1px] bg-nomad-gold/30 mx-auto mt-8" />
@@ -72,14 +72,11 @@ const Vision = () => {
                 0{index + 1}
               </div>
               <div className="space-y-1">
-                <h4 className="text-xl font-heading text-nomad-gold/60" dir="rtl">
+                <h4 className="text-xl font-heading text-nomad-gold/60 hover-glow-white cursor-none" dir="rtl">
                   {phase.urduTitle}
                 </h4>
-                <p className="text-[9px] text-nomad-gold/30 lowercase tracking-[0.3em] font-body opacity-60">
-                  {phase.romanTitle}
-                </p>
               </div>
-              <h3 className="text-lg md:text-3xl font-heading tracking-widest text-white/90 uppercase group-hover:text-nomad-gold transition-colors duration-700 leading-tight">
+              <h3 className="text-lg md:text-3xl font-heading tracking-widest text-white/90 uppercase group-hover:text-nomad-gold transition-colors duration-700 leading-tight hover-glow-gold cursor-none">
                 {phase.title}
               </h3>
               <p className="text-white/40 leading-relaxed tracking-wide font-body text-[13px] italic font-light">

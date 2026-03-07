@@ -2,43 +2,77 @@
 
 import { useRef, useMemo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, MeshDistortMaterial, PerspectiveCamera, Stars } from "@react-three/drei";
+import { PerspectiveCamera, Stars, Html } from "@react-three/drei";
 import * as THREE from "three";
 
-const Prism = () => {
-    const meshRef = useRef<THREE.Mesh>(null);
+const UrduSeal = () => {
+    const groupRef = useRef<THREE.Group>(null);
 
     useFrame((state) => {
-        if (!meshRef.current) return;
-        const t = state.clock.getElapsedTime();
-        meshRef.current.rotation.x = Math.sin(t / 2) / 4;
-        meshRef.current.rotation.y = t / 4;
-        meshRef.current.position.y = Math.sin(t / 1.5) / 10;
+        if (!groupRef.current) return;
+
+        // Gentle idle float
+        groupRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.8) * 0.12;
+
+        // Smooth mouse-driven parallax tilt
+        const targetX = (-state.pointer.y * Math.PI) / 10;
+        const targetY = (state.pointer.x * Math.PI) / 10;
+
+        groupRef.current.rotation.x += (targetX - groupRef.current.rotation.x) * 0.06;
+        groupRef.current.rotation.y += (targetY - groupRef.current.rotation.y) * 0.06;
     });
 
     return (
-        <Float speed={2} rotationIntensity={0.5} floatIntensity={0.5}>
-            <mesh ref={meshRef}>
-                <icosahedronGeometry args={[2, 3]} />
-                <MeshDistortMaterial
+        <group ref={groupRef}>
+            {/* The Coin Base */}
+            <mesh rotation={[Math.PI / 2, 0, 0]}>
+                <cylinderGeometry args={[2, 2, 0.1, 64]} />
+                <meshStandardMaterial
                     color="#C89B3C"
-                    speed={3}
-                    distort={0.4}
-                    radius={1}
-                    metalness={0.2}
-                    roughness={0.05}
-                    transmission={0.9}
-                    thickness={1.5}
-                    ior={1.5}
-                    clearcoat={1}
-                    clearcoatRoughness={0.1}
-                    emissive="#C89B3C"
-                    emissiveIntensity={0.1}
-                    transparent
-                    opacity={0.9}
+                    metalness={0.9}
+                    roughness={0.2}
                 />
             </mesh>
-        </Float>
+
+            {/* The Raised Outer Ring (Seal Rim) */}
+            <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0.05]}>
+                <torusGeometry args={[1.8, 0.08, 16, 100]} />
+                <meshStandardMaterial
+                    color="#C89B3C"
+                    metalness={1}
+                    roughness={0.4}
+                />
+            </mesh>
+
+            {/* Inner Ring Detail */}
+            <mesh position={[0, 0, 0.05]}>
+                <ringGeometry args={[1.3, 1.35, 64]} />
+                <meshStandardMaterial
+                    color="#A87B1C"
+                    metalness={0.8}
+                    roughness={0.5}
+                />
+            </mesh>
+
+            {/* Native DOM Text for Ultra-Crisp Urdu Rendering */}
+            <Html transform position={[0, 0, 0.06]} distanceFactor={6} zIndexRange={[100, 0]} pointerEvents="none">
+                <div className="flex flex-col items-center justify-center p-6 rounded-full backdrop-blur-[2px]">
+                    <span
+                        className="font-heading text-[#0E0E12] tracking-widest leading-none drop-shadow-[0_1px_1px_rgba(255,255,255,0.2)]"
+                        style={{ fontSize: '4rem', fontWeight: 600 }}
+                        dir="rtl"
+                    >
+                        خانہ بدوش
+                    </span>
+                    <span
+                        className="font-body text-[#0E0E12]/80 uppercase mt-4 drop-shadow-[0_1px_1px_rgba(255,255,255,0.1)]"
+                        style={{ fontSize: '0.6rem', letterSpacing: '0.6em' }}
+                    >
+                        Khanabadoosh
+                    </span>
+                </div>
+            </Html>
+        </group>
     );
 };
 
@@ -96,7 +130,7 @@ const PrismScene = () => {
                 <pointLight position={[0, 0, -5]} intensity={1} color="#E63946" />
                 <spotLight position={[0, 10, 0]} angle={0.3} penumbra={1} intensity={2} decay={2} color="#C89B3C" />
 
-                <Prism />
+                <UrduSeal />
                 <NomadDust />
                 <Stars radius={100} depth={50} count={5000} factor={4} saturation={0} fade speed={1} />
 

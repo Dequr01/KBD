@@ -51,7 +51,7 @@ const Timeline = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-sm md:text-lg font-heading text-nomad-gold mb-2"
+            className="text-sm md:text-lg font-heading text-nomad-gold mb-2 hover-glow-white cursor-none"
             dir="rtl"
           >
             ہمارا سفر
@@ -60,11 +60,11 @@ const Timeline = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-[10px] md:text-xs uppercase tracking-[0.5em] text-nomad-gold/60"
+            className="text-[10px] md:text-xs uppercase tracking-[0.5em] text-nomad-gold/60 hover-glow-white cursor-none"
           >
             The Journey
           </motion.h2>
-          <h3 className="text-4xl md:text-7xl font-heading text-white/95 uppercase tracking-widest leading-none">
+          <h3 className="text-4xl md:text-7xl font-heading text-white/95 uppercase tracking-widest leading-none hover-glow-gold cursor-none">
             Evolution of Spirit
           </h3>
           <div className="w-24 h-[1px] bg-nomad-gold/30 mx-auto mt-8" />
@@ -92,17 +92,14 @@ const Timeline = () => {
                 {/* Content Card */}
                 <div className="w-[42%] space-y-6">
                   <div className="space-y-1">
-                    <h4 className="text-xl font-heading text-nomad-gold/60 mb-1" dir="rtl">
+                    <h4 className="text-xl font-heading text-nomad-gold/60 mb-1 hover-glow-white cursor-none" dir="rtl">
                       {milestone.urdu}
                     </h4>
-                    <p className="text-[9px] text-nomad-gold/30 lowercase tracking-[0.3em] font-body opacity-60">
-                      {milestone.roman}
-                    </p>
                   </div>
-                  <h3 className="text-2xl md:text-3xl font-heading tracking-widest text-white/90 uppercase">
+                  <h3 className="text-2xl md:text-3xl font-heading tracking-widest text-white/90 uppercase hover-glow-gold cursor-none">
                     {milestone.title}
                   </h3>
-                  <p className="text-white/40 leading-relaxed tracking-wide font-body text-sm md:text-base italic font-light">
+                  <p className="text-white/40 leading-relaxed tracking-wide font-body text-sm md:text-base italic font-light hover-glow-gold cursor-none">
                     {milestone.content}
                   </p>
                 </div>

@@ -7,18 +7,17 @@ interface MemberProps {
   urduName: string;
   role: string;
   urduRole: string;
-  romanRole: string;
   intro: string;
   achievements: string[];
   goal: string;
   index: number;
 }
 
-const Member = ({ name, urduName, role, urduRole, romanRole, intro, achievements, goal, index }: MemberProps) => {
+const Member = ({ name, urduName, role, urduRole, intro, achievements, goal, index }: MemberProps) => {
   const isEven = index % 2 === 0;
 
   return (
-    <section className={`py-32 px-6 md:px-12 ${isEven ? "bg-[#0E0E12]" : "bg-[#14141A]"}`}>
+    <section className="py-32 px-6 md:px-12 bg-[#0E0E12]">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-24">
         {/* Profile Content */}
         <motion.div
@@ -30,18 +29,15 @@ const Member = ({ name, urduName, role, urduRole, romanRole, intro, achievements
         >
           <div className="space-y-6">
             <div className="space-y-1">
-              <h3 className="text-sm md:text-lg font-heading text-nomad-gold/60" dir="rtl">
-                {urduRole.split(" اور ")[0]}
+              <h3 className="text-sm md:text-lg font-heading text-nomad-gold/60 hover-glow-white cursor-none" dir="rtl">
+                {urduRole}
               </h3>
-              <p className="text-[9px] text-nomad-gold/30 lowercase tracking-[0.3em] font-body opacity-60">
-                {romanRole}
-              </p>
             </div>
             <div className="space-y-4">
-              <h2 className="text-4xl md:text-8xl font-heading tracking-widest text-white/95 uppercase leading-none">
+              <h2 className="text-4xl md:text-8xl font-heading tracking-widest text-white/95 uppercase leading-none hover-glow-gold cursor-none">
                 {name}
               </h2>
-              <h2 className="text-2xl md:text-4xl font-heading text-nomad-gold/80" dir="rtl">
+              <h2 className="text-2xl md:text-4xl font-heading text-nomad-gold/80 hover-glow-white cursor-none" dir="rtl">
                 {urduName}
               </h2>
               <motion.div
@@ -52,24 +48,24 @@ const Member = ({ name, urduName, role, urduRole, romanRole, intro, achievements
                 className="h-[1px] bg-nomad-gold/40"
               />
             </div>
-            <p className="text-nomad-gold/40 font-body text-[10px] uppercase tracking-[0.4em]">
+            <p className="text-nomad-gold/40 font-body text-[10px] uppercase tracking-[0.4em] hover-glow-white cursor-none">
               {role}
             </p>
           </div>
 
-          <p className="text-xl md:text-2xl text-white/70 leading-relaxed tracking-wide font-heading italic font-light">
+          <p className="text-xl md:text-2xl text-white/70 leading-relaxed tracking-wide font-heading italic font-light hover-glow-gold cursor-none">
             "{intro}"
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-16 pt-8">
             <div className="space-y-8">
-              <h4 className="text-nomad-gold font-body tracking-[0.3em] text-[10px] uppercase flex items-center gap-4">
+              <h4 className="text-nomad-gold font-body tracking-[0.3em] text-[10px] uppercase flex items-center gap-4 hover-glow-white cursor-none">
                 <span className="w-12 h-[1px] bg-nomad-gold/20" />
-                Spotlight Achievements
+                The Contribution
               </h4>
               <ul className="space-y-5">
                 {achievements.map((ach, i) => (
-                  <li key={i} className="flex gap-4 text-white/40 font-body text-[13px] leading-relaxed tracking-wider">
+                  <li key={i} className="flex gap-4 text-white/40 font-body text-[13px] leading-relaxed tracking-wider hover-glow-gold cursor-none">
                     <span className="text-nomad-gold">•</span>
                     {ach}
                   </li>
@@ -107,60 +103,56 @@ const MeetTheBand = () => {
     {
       name: 'Salman "Sallu"',
       urduName: "سلمان 'سلو'",
-      role: "Founder & Logistics",
-      urduRole: "بانی اور لاجسٹکس",
-      romanRole: "baani aur logistics",
+      role: "Logistics & Strategy",
+      urduRole: "لاجسٹکس اور حکمت عملی",
       intro:
-        "The visionary anchor driving professional excellence and operational harmony within the nomadic soul.",
+        "The visionary anchor ensuring our nomadic journey remains anchored in professionalism and global vision.",
       achievements: [
-        "Architect of the band's core professional framework",
         "Guardian of the Khanabadoosh mission",
-        "Primary point of contact for strategic growth",
+        "Strategic growth and brand architecture",
+        "Primary contact for collaborations",
       ],
       goal: "",
     },
     {
       name: 'Shehryar "Sheryq"',
       urduName: "شہریار 'شیریق'",
-      role: "Creative Director & Voice",
-      urduRole: "تخلیقی ہدایت کار اور آواز",
-      romanRole: "takhleeqi hidayat kar aur awaaz",
+      role: "Vocals & Creative Direction",
+      urduRole: "آواز اور تخلیقی ہدایت",
       intro:
-        "A multi-instrumentalist whose voice bridges raw Pakistani roots with cinematic global production standards.",
+        "The sonic architect, blending traditional Pakistani emotion with global production standards.",
       achievements: [
-        "Mastermind of our signature distinctive sound",
-        "Defined the creative narrative for international reach",
-        "Producer of soulful contemporary grooves",
+        "Mastermind of our distinctive cinematic sound",
+        "Multi-instrumentalist and lead producer",
+        "Creative narrative lead",
       ],
       goal: "",
     },
     {
       name: 'Mamoon "Momi"',
       urduName: "مامون 'مومی'",
-      role: "Rhythm & Community",
-      urduRole: "تال اور کمیونٹی",
-      romanRole: "taal aur community",
+      role: "Drums & Communication",
+      urduRole: "ڈرم اور ابلاغ",
       intro:
-        "The heartbeat of the tribe, blending professional discipline with Jazz fusion and Indie grooves.",
+        "The rhythmic heartbeat, bridging pure discipline with the raw energy of Indie-Rock fusion.",
       achievements: [
-        "Architect of the band's interactive sanctuary",
-        "Social media storyteller and community builder",
-        "Master of the professional rhythmic groove",
+        "Community engagement and digital storytelling",
+        "Architect of our interactive sanctuary",
+        "Rhythmic foundation specialist",
       ],
       goal: "",
     },
     {
       name: 'Shariq "Shaqa"',
       urduName: "شارق 'شاقہ'",
-      role: "Foundational Bass",
-      urduRole: "بنیادی باس",
-      romanRole: "bunyadi bass",
+      role: "Bass & Performance",
+      urduRole: "باس اور پرفارمنس",
       intro:
-        "Providing the deep, professional frequencies that ground our spiritual journey in technical excellence.",
+        "Grounding our ethereal melodies with deep, calculated frequencies that command the stage.",
       achievements: [
-        "Master of tight, emotive, and professional grooves",
-        "Coordinator of live performance logistics",
-        "Specialist in genre-bending technical basslines",
+        "Live performance logistics and flow",
+        "Technical specialist in genre-bending basslines",
+        "Foundational groove architect",
       ],
       goal: "",
     },
@@ -173,7 +165,7 @@ const MeetTheBand = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-sm md:text-lg font-heading text-nomad-gold mb-2"
+          className="text-sm md:text-lg font-heading text-nomad-gold mb-2 hover-glow-white cursor-none"
           dir="rtl"
         >
           ہمارا ٹولہ
@@ -182,11 +174,11 @@ const MeetTheBand = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-[10px] md:text-xs uppercase tracking-[0.5em] text-nomad-gold/60"
+          className="text-[10px] md:text-xs uppercase tracking-[0.5em] text-nomad-gold/60 hover-glow-white cursor-none"
         >
           The Tribe
         </motion.h2>
-        <h3 className="text-4xl md:text-7xl font-heading text-white/95 uppercase tracking-widest leading-none">
+        <h3 className="text-4xl md:text-7xl font-heading text-white/95 uppercase tracking-widest leading-none hover-glow-gold cursor-none">
           Architects of Sound
         </h3>
         <div className="w-24 h-[1px] bg-nomad-gold/30 mx-auto mt-8" />

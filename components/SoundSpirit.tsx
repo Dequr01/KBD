@@ -6,32 +6,28 @@ import GlassCard from "./motion/GlassCard";
 const SoundSpirit = () => {
   const cards = [
     {
-      title: "Our Mission",
-      urduTitle: "ہمارا مقصد",
-      roman: "Hamara Maqsad",
-      description: "Fostering authentic connections through soulful, contemporary music.",
+      title: "The Mission",
+      urduTitle: "ہمارا پیغام",
+      description: "Music that connects souls, transcending borders and finding home in every heart.",
       icon: "✨",
     },
     {
       title: "The Sound",
-      urduTitle: "آواز",
-      roman: "Awaaz",
-      description: "A compelling blend of Indie Rock, Pop, and contemporary grooves.",
+      urduTitle: "صدا",
+      description: "A blend of raw energy and digital grace. Modern Pakistani indie with a cinematic pulse.",
       icon: "🎸",
     },
     {
-      title: "The Vibe",
-      urduTitle: "فضا",
-      roman: "Fiza",
-      description: "Atmospheric, spiritual, and cinematically nomadic.",
+      title: "The Spirit",
+      urduTitle: "روح",
+      description: "Atmospheric, spiritual, and forever in motion. We are the architects of nomadic sound.",
       icon: "🌌",
     },
     {
-      title: "Our Sound", // This was "Our Sound" in the original, but the instruction snippet had it as an orphaned object. Re-integrating it as the fourth card.
-      urduTitle: "ہماری آواز",
-      roman: "Hamari Awaaz", // Added roman for this card
-      description: "A hauntingly beautiful fusion of raw instrumental energy and ethereal production.", // Renamed 'content' to 'description' for consistency
-      icon: "🎶", // Added an icon for consistency
+      title: "The Craft",
+      urduTitle: "ہنر",
+      description: "Precision in production, passion in performance. Every note is a step on this journey.",
+      icon: "🎶",
     },
   ];
 
@@ -43,24 +39,21 @@ const SoundSpirit = () => {
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="text-nomad-gold/60 font-heading text-xl mb-2"
+            className="text-nomad-gold/60 font-heading text-xl md:text-3xl mb-2 hover-glow-white"
             dir="rtl"
           >
             آواز اور روح
           </motion.h2>
-          <p className="text-[10px] text-nomad-gold/30 lowercase tracking-[0.8em] font-body opacity-60 pb-4">
-            Rooh aur Awaaz
-          </p>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-[10px] md:text-xs uppercase tracking-[0.5em] text-nomad-gold/60"
+            className="text-[10px] md:text-xs uppercase tracking-[0.5em] text-nomad-gold/40 hover-glow-white"
           >
-            The Sound & Spirit
+            Sound & Essence
           </motion.h2>
-          <h3 className="text-4xl md:text-7xl font-heading text-white/95 uppercase tracking-widest leading-none">
-            Identity & Essence
+          <h3 className="text-4xl md:text-7xl font-heading text-white/95 uppercase tracking-widest leading-none hover-glow-gold">
+            Our Soundscape
           </h3>
           <div className="w-24 h-[1px] bg-nomad-gold/30 mx-auto mt-8" />
         </div>
@@ -69,27 +62,24 @@ const SoundSpirit = () => {
           {cards.map((card, index) => (
             <GlassCard
               key={index}
-              className="h-full"
+              className="h-full group hover:bg-white/[0.07]"
             >
-              <div className="flex items-center justify-center w-8 h-8 rounded-full border border-nomad-gold/20 text-nomad-gold/60 text-[10px] uppercase font-body mb-8">
+              <div className="flex items-center justify-center w-8 h-8 rounded-full border border-nomad-gold/20 text-nomad-gold/60 text-[10px] uppercase font-body mb-8 hover-glow-white">
                 0{index + 1}
               </div>
               <div className="space-y-6">
                 <div className="space-y-2">
-                  <p className="text-nomad-gold/60 font-heading text-lg" dir="rtl">
+                  <h4 className="text-xl font-heading text-nomad-gold/80 hover-glow-white" dir="rtl">
                     {card.urduTitle}
-                  </p>
-                  <p className="text-[9px] text-nomad-gold/30 lowercase tracking-[0.3em] font-body opacity-60">
-                    {card.roman}
-                  </p>
+                  </h4>
                 </div>
                 <div className="space-y-2">
-                  <h3 className="text-xl font-heading tracking-widest text-white/90 uppercase">
+                  <h3 className="text-xl font-heading tracking-widest text-white/90 uppercase group-hover:text-nomad-gold transition-colors duration-500 hover-glow-gold">
                     {card.title}
                   </h3>
                   <div className="w-8 h-[1px] bg-nomad-gold/20" />
                 </div>
-                <p className="text-white/40 leading-relaxed tracking-wide font-body text-sm italic font-light">
+                <p className="text-white/40 leading-relaxed tracking-wide font-body text-sm italic font-light group-hover:text-white/60 transition-colors duration-500 hover-glow-gold">
                   {card.description}
                 </p>
               </div>

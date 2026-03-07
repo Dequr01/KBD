@@ -42,14 +42,7 @@ const Hero = () => {
       className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden bg-[#0E0E12]"
     >
       {/* 3D Scene / Fallback */}
-      {!isLowPerf ? (
-        <PrismScene />
-      ) : (
-        <div className="absolute inset-0 z-0 bg-gradient-to-b from-[#0E0E12] via-[#1C1C25] to-[#2A1F2F] opacity-50" />
-      )}
-
-      {/* Global Vignette */}
-      <div className="absolute inset-0 z-[1] pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(14,14,18,0.4)_70%,rgba(14,14,18,0.8)_100%)]" />
+      {!isLowPerf && <PrismScene />}
 
       <div className="relative z-10 max-w-6xl w-full text-center px-6">
         <div ref={contentRef} className="space-y-6">
@@ -59,16 +52,16 @@ const Hero = () => {
             transition={{ delay: 0.8, duration: 1.5 }}
             className="space-y-4"
           >
-            <h1 className="text-6xl md:text-9xl font-heading tracking-widest text-white/95 uppercase leading-none select-none drop-shadow-[0_0_30px_rgba(200,155,60,0.15)]">
+            <h1 className="text-6xl md:text-9xl font-heading tracking-widest text-white/95 uppercase leading-none select-none drop-shadow-[0_0_30px_rgba(200,155,60,0.15)] hover-glow-gold">
               خانہ بدوش
             </h1>
             <div className="flex flex-col items-center gap-2">
-              <h2 className="text-[10px] md:text-xs uppercase tracking-[0.8em] text-nomad-gold/80 font-body select-none">
+              <h2 className="text-[10px] md:text-xs uppercase tracking-[0.8em] text-nomad-gold/80 font-body select-none hover-glow-white">
                 KHANABADOOSH
               </h2>
               <div className="w-12 h-[1px] bg-nomad-gold/40 my-2" />
-              <p className="text-[10px] md:text-xs text-nomad-gold/60 uppercase tracking-[0.4em] font-body select-none">
-                Rooh ka Safar &bull; Rooh ka Sound
+              <p className="text-[10px] md:text-xs text-nomad-gold/60 uppercase tracking-[0.4em] font-body select-none hover-glow-white">
+                Safar. Sound. Sukoon.
               </p>
             </div>
           </motion.div>
@@ -79,7 +72,7 @@ const Hero = () => {
             transition={{ delay: 1.2, duration: 1 }}
             className="max-w-xl mx-auto space-y-6"
           >
-            <p className="text-sm md:text-lg text-white/50 font-heading tracking-widest uppercase leading-relaxed">
+            <p className="text-sm md:text-lg text-white/50 font-heading tracking-widest uppercase leading-relaxed hover-glow-gold">
               Music for the soul that has no fixed abode.
             </p>
           </motion.div>

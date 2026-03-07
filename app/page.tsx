@@ -21,19 +21,19 @@ const LoadingScreen = () => {
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 1.5, ease: "easeInOut" }}
-      className="fixed inset-0 z-[100] bg-[#0E0E12] flex flex-col items-center justify-center gap-12"
+      className="fixed inset-0 z-[100] bg-[#0E0E12] flex flex-col items-center justify-center gap-12 px-4"
     >
-      <div className="relative">
+      <div className="relative w-full text-center">
         <motion.h1
-          initial={{ opacity: 0, letterSpacing: "1em" }}
-          animate={{ opacity: 1, letterSpacing: "2em" }}
+          initial={{ opacity: 0, letterSpacing: "0.5em" }}
+          animate={{ opacity: 1, letterSpacing: "1em" }}
           transition={{ duration: 2, ease: "easeOut" }}
-          className="text-2xl md:text-4xl font-heading text-nomad-gold uppercase tracking-[2em] mr-[-2em]"
+          className="text-xl md:text-5xl font-heading text-nomad-gold uppercase tracking-[1em] mr-[-1em] whitespace-nowrap"
         >
           KHANABADOOSH
         </motion.h1>
       </div>
-      <div className="w-48 h-[1px] bg-nomad-gold/20 overflow-hidden relative">
+      <div className="w-32 md:w-48 h-[1px] bg-nomad-gold/20 overflow-hidden relative">
         <motion.div
           initial={{ left: "-100%" }}
           animate={{ left: "100%" }}
@@ -41,8 +41,8 @@ const LoadingScreen = () => {
           className="absolute top-0 bottom-0 w-1/2 bg-nomad-gold/60 blur-[4px]"
         />
       </div>
-      <p className="text-[10px] uppercase tracking-[0.4em] text-fog-silver/40">
-        Aligning the Soul...
+      <p className="text-[10px] uppercase tracking-[0.4em] text-fog-silver/40 px-6 text-center">
+        sannaton ki guftugu...
       </p>
     </motion.div>
   );
@@ -67,7 +67,7 @@ export default function Home() {
 
       <ScrollIndicator />
       <CustomCursor />
-      <AudioToggle />
+      {/* <AudioToggle /> */}
       <Navbar />
 
       <div className={isLoading ? "h-screen overflow-hidden" : ""}>

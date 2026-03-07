@@ -21,6 +21,10 @@ const CustomCursor = () => {
     const follower = followerRef.current;
 
     const onMouseMove = (e: MouseEvent) => {
+      // Sync coordinates to root for interactive background-clip text gradients
+      document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
+      document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
+
       gsap.to(cursor, {
         x: e.clientX,
         y: e.clientY,
