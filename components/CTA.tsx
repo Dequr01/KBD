@@ -5,65 +5,106 @@ import { MessageCircle, Mail } from "lucide-react";
 
 const CTA = () => {
   return (
-    <section id="contact" className="relative py-32 px-6 md:px-12 bg-secondary-bg overflow-hidden">
+    <section id="contact" className="relative py-32 px-6 md:px-12 bg-[#0E0E12] overflow-hidden">
       {/* Background Spotlight */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full pointer-events-none opacity-40">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-nomad-gold/15 blur-[150px] rounded-full" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full pointer-events-none opacity-20">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(200, 155, 60, 0.2) 0%, transparent 70%)' }} />
       </div>
 
-      <div className="max-w-4xl mx-auto glass border border-nomad-gold/30 p-12 md:p-24 relative z-10 text-center space-y-12">
+      <div className="max-w-4xl mx-auto relative z-10 text-center space-y-16">
         <div className="space-y-6">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="text-4xl md:text-7xl font-heading tracking-widest text-nomad-gold uppercase"
+            className="text-sm md:text-lg font-heading text-nomad-gold mb-2 hover-glow-white cursor-none"
+            dir="rtl"
           >
-            Join Us on Our Journey
+            ہم سے رابطہ کریں
           </motion.h2>
-          <div className="w-24 h-0.5 bg-nomad-gold/50 mx-auto" />
-          <p className="max-w-xl mx-auto text-lg md:text-xl text-text-secondary leading-relaxed tracking-wide font-body italic">
-            "We invite passionate collaborators and experienced managers to help Khanabadoosh reach new heights. Let's connect our soulful music with the world."
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-[10px] md:text-xs uppercase tracking-[0.5em] text-nomad-gold/60 hover-glow-white cursor-none"
+          >
+            The Connection
+          </motion.h2>
+          <motion.h3
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="text-5xl md:text-9xl font-heading tracking-widest text-white/95 uppercase leading-none hover-glow-gold cursor-none"
+          >
+            Join the Journey
+          </motion.h3>
+          <div className="space-y-2">
+            <motion.h3
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4, duration: 2 }}
+              className="text-4xl md:text-7xl font-heading text-nomad-gold/80 pt-4 hover-glow-white cursor-none"
+              dir="rtl"
+            >
+              سفر کا حصہ بنیں
+            </motion.h3>
+            <p className="text-[10px] text-nomad-gold/30 lowercase tracking-[0.8em] font-body opacity-60">
+              Safar ka Hissa Banain
+            </p>
+          </div>
+          <div className="w-16 h-[1px] bg-nomad-gold/30 mx-auto mt-8" />
+          <p className="max-w-2xl mx-auto text-lg md:text-xl text-white/40 leading-relaxed tracking-wide font-heading italic font-light pt-8">
+            "We seek a partner in this journey. A management that understands the nomadic soul and is ready to take this sound to the global stage."
           </p>
         </div>
 
-        <div className="flex flex-col md:flex-row items-center justify-center gap-8 pt-12">
+        <div className="flex flex-col md:flex-row items-center justify-center gap-12 pt-12">
           <a
             href="https://wa.me/923164462282"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full md:w-auto px-12 py-5 glass border border-nomad-gold/30 text-nomad-gold uppercase tracking-[0.2em] text-sm hover:border-nomad-gold hover:bg-nomad-gold hover:text-background transition-all duration-500 cursor-pointer flex items-center justify-center gap-3 group"
+            className="group relative px-16 py-8 overflow-hidden transition-all duration-700 flex flex-col items-center gap-2"
           >
-            <MessageCircle size={20} className="group-hover:scale-110 transition-transform" />
-            WhatsApp
+            <div className="absolute inset-0 border border-nomad-gold/10 group-hover:border-nomad-gold/40 transition-colors" />
+            <span className="relative z-10 flex items-center gap-4 text-nomad-gold/60 group-hover:text-nomad-gold uppercase tracking-[0.4em] text-[10px] transition-all duration-500">
+              <MessageCircle size={18} className="opacity-40 group-hover:opacity-100 transition-opacity" />
+              WhatsApp
+            </span>
+            <div className="relative z-10 flex flex-col items-center opacity-0 group-hover:opacity-100 transition-all duration-700">
+              <span className="text-[9px] text-nomad-gold/80" dir="rtl">
+                واٹس ایپ پر رابطہ کریں
+              </span>
+            </div>
           </a>
           <a
             href="mailto:official.khanabadoosh@gmail.com"
-            className="w-full md:w-auto px-12 py-5 glass border border-crimson/30 text-crimson uppercase tracking-[0.2em] text-sm hover:border-crimson hover:bg-crimson hover:text-background transition-all duration-500 cursor-pointer flex items-center justify-center gap-3 group"
+            className="group relative px-16 py-8 overflow-hidden transition-all duration-700 flex flex-col items-center gap-2"
           >
-            <Mail size={20} className="group-hover:scale-110 transition-transform" />
-            Send an Email
+            <div className="absolute inset-0 border border-white/5 group-hover:border-white/20 transition-colors" />
+            <span className="relative z-10 flex items-center gap-4 text-white/30 group-hover:text-white/60 uppercase tracking-[0.4em] text-[10px] transition-all duration-500">
+              <Mail size={18} className="opacity-40 group-hover:opacity-100 transition-opacity" />
+              Email the Tribe
+            </span>
+            <div className="relative z-10 flex flex-col items-center opacity-0 group-hover:opacity-100 transition-all duration-700">
+              <span className="text-[9px] text-white/80" dir="rtl">
+                ای میل بھیجیں
+              </span>
+            </div>
           </a>
         </div>
-
         <div className="pt-16 space-y-4">
-          <p className="text-[10px] uppercase tracking-[0.4em] text-fog-silver/60">
-            Contact Information
+          <p className="text-[10px] uppercase tracking-[0.4em] text-fog-silver/40 font-body">
+            Contact Salman
           </p>
-          <div className="flex flex-col md:flex-row items-center justify-center gap-8 text-text-secondary font-body text-sm tracking-widest">
+          <div className="flex flex-col md:flex-row items-center justify-center gap-8 text-white/40 font-body text-sm tracking-[0.2em]">
             <span className="hover:text-nomad-gold transition-colors">+92 316 4462282</span>
-            <span className="w-1 h-1 bg-nomad-gold rounded-full hidden md:block" />
+            <span className="w-1 h-1 bg-nomad-gold/40 rounded-full hidden md:block" />
             <span className="hover:text-nomad-gold transition-colors">official.khanabadoosh@gmail.com</span>
           </div>
         </div>
       </div>
-
-      <footer className="mt-24 text-center">
-        <p className="text-[10px] uppercase tracking-[0.6em] text-fog-silver/40">
-          © 2026 KHANABADOOSH. ALL RIGHTS RESERVED.
-        </p>
-      </footer>
     </section>
   );
 };

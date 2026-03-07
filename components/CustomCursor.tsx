@@ -1,60 +1,76 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, useSpring } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
 
 const CustomCursor = () => {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [isHovering, setIsHovering] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
-
-  const cursorX = useSpring(mousePosition.x, { stiffness: 500, damping: 30 });
-  const cursorY = useSpring(mousePosition.y, { stiffness: 500, damping: 30 });
+  const cursorRef = useRef<HTMLDivElement>(null);
+  const followerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-      if (!isVisible) setIsVisible(true);
+    if (typeof window === "undefined") return;
+
+    // Disable on touch devices
+    if ("ontouchstart" in window || navigator.maxTouchPoints > 0) {
+      if (cursorRef.current) cursorRef.current.style.display = "none";
+      if (followerRef.current) followerRef.current.style.display = "none";
+      return;
+    }
+
+    const cursor = cursorRef.current;
+    const follower = followerRef.current;
+
+    const onMouseMove = (e: MouseEvent) => {
+      // Sync coordinates to root for interactive background-clip text gradients
+      document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
+      document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
+
+      gsap.to(cursor, {
+        x: e.clientX,
+        y: e.clientY,
+        duration: 0.1,
+        ease: "power2.out"
+      });
+      gsap.to(follower, {
+        x: e.clientX,
+        y: e.clientY,
+        duration: 0.4,
+        ease: "power3.out"
+      });
     };
 
-    const handleMouseOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      const isClickable =
-        target.tagName === "BUTTON" ||
-        target.tagName === "A" ||
-        target.closest("button") ||
-        target.closest("a");
-      setIsHovering(!!isClickable);
+    const onMouseDown = () => {
+      gsap.to([cursor, follower], { scale: 0.8, duration: 0.3 });
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
-    window.addEventListener("mouseover", handleMouseOver);
+    const onMouseUp = () => {
+      gsap.to([cursor, follower], { scale: 1, duration: 0.3 });
+    };
+
+    window.addEventListener("mousemove", onMouseMove);
+    window.addEventListener("mousedown", onMouseDown);
+    window.addEventListener("mouseup", onMouseUp);
 
     return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("mouseover", handleMouseOver);
+      window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("mousedown", onMouseDown);
+      window.removeEventListener("mouseup", onMouseUp);
     };
-  }, [isVisible]);
-
-  if (typeof window !== "undefined" && window.innerWidth < 768) return null;
+  }, []);
 
   return (
-    <motion.div
-      style={{
-        translateX: cursorX,
-        translateY: cursorY,
-        left: -16,
-        top: -16,
-      }}
-      animate={{
-        scale: isHovering ? 2 : 1,
-        opacity: isVisible ? 1 : 0,
-      }}
-      className="fixed w-8 h-8 rounded-full border border-nomad-gold pointer-events-none z-[100] flex items-center justify-center transition-transform duration-300 mix-blend-difference"
-    >
-      <div className="w-1 h-1 bg-nomad-gold rounded-full" />
-    </motion.div>
+    <>
+      <div
+        ref={cursorRef}
+        className="fixed top-0 left-0 w-2 h-2 bg-nomad-gold rounded-full pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2 mix-blend-difference"
+      />
+      <div
+        ref={followerRef}
+        className="fixed top-0 left-0 w-10 h-10 border border-nomad-gold/30 rounded-full pointer-events-none z-[9998] -translate-x-1/2 -translate-y-1/2 mix-blend-difference"
+      />
+    </>
   );
 };
 
 export default CustomCursor;
+

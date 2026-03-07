@@ -5,62 +5,81 @@ import { motion } from "framer-motion";
 const Vision = () => {
   const phases = [
     {
-      phase: "Phase 1",
-      title: "Debut & Community",
+      title: "Debut Phase",
+      urduTitle: "آغاز",
+      romanTitle: "Aaghaz",
       content:
-        'Release our debut album and cultivate a loyal "cult community" of fans who resonate with our unique sound and message.',
+        'Manifesting our signature sonic landscape through a debut collection that anchors the nomadic spirit in digital archives.',
     },
     {
-      phase: "Phase 2",
-      title: "Nationwide & International Tours",
+      title: "Touring Phase",
+      urduTitle: "سفرِ موسیقی",
+      romanTitle: "Safar-e-Mauseeqi",
       content:
-        "Embark on extensive nationwide tours, followed by strategic international tours targeting key markets like the UK and Canada.",
+        "Extending the nomadic borders. Bringing our sound ceremonies to platforms across Pakistan, the UK, and Canada.",
     },
     {
-      phase: "Phase 3",
-      title: "Global Domination",
+      title: "Global Phase",
+      urduTitle: "عالمی پہچان",
+      romanTitle: "Alami Pehchan",
       content:
-        "Achieve global recognition through physical media releases (Vinyl/CDs), diverse merchandise, and a sustainable, thriving career in music.",
+        "Building a borderless sanctuary. Establishing Khanabadoosh as a global heartbeat for those who find home in music.",
     },
   ];
 
   return (
-    <section id="vision" className="relative py-24 px-6 md:px-12 bg-secondary-bg overflow-hidden">
+    <section id="vision" className="relative py-32 px-6 md:px-12 bg-[#0E0E12] overflow-hidden">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16 space-y-4">
+        <div className="text-center mb-24 space-y-4">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="text-4xl md:text-5xl font-heading tracking-widest text-nomad-gold uppercase"
+            className="text-sm md:text-lg font-heading text-nomad-gold mb-2 hover-glow-white cursor-none"
+            dir="rtl"
           >
-            The Five-Year Vision
+            مستقبل کا وژن
           </motion.h2>
-          <div className="w-24 h-0.5 bg-nomad-gold/50 mx-auto" />
-          <p className="text-text-secondary mt-6 font-body tracking-[0.2em] uppercase text-sm">
-            Our Path to Global Impact
-          </p>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-[10px] md:text-xs uppercase tracking-[0.5em] text-nomad-gold/60 hover-glow-white cursor-none"
+          >
+            The Future
+          </motion.h2>
+          <h3 className="text-4xl md:text-7xl font-heading text-white/95 uppercase tracking-widest leading-none hover-glow-gold cursor-none">
+            Vision for the Tribe
+          </h3>
+          <div className="w-24 h-[1px] bg-nomad-gold/30 mx-auto mt-8" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           {phases.map((phase, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: index * 0.2 }}
-              className="glass p-12 space-y-8 flex flex-col items-center text-center group transition-all duration-700 hover:-translate-y-4"
+              animate={{ y: [0, -15, 0] }}
+              transition={{
+                opacity: { duration: 1.5, delay: index * 0.2 },
+                y: { duration: 6, repeat: Infinity, ease: "easeInOut", delay: index * 0.5 }
+              }}
+              className="glass p-12 border border-nomad-gold/5 space-y-8 flex flex-col items-center text-center group transition-all duration-700 hover:border-nomad-gold/20"
             >
-              <div className="text-sm font-body text-nomad-gold/60 uppercase tracking-[0.4em]">
-                {phase.phase}
+              <div className="text-[10px] font-body text-nomad-gold/40 uppercase tracking-[0.4em]">
+                0{index + 1}
               </div>
-              <div className="w-12 h-[1px] bg-nomad-gold/20 group-hover:bg-nomad-gold/60 group-hover:w-24 transition-all duration-700" />
-              <h3 className="text-2xl md:text-3xl font-heading tracking-widest text-text-primary uppercase group-hover:text-nomad-gold transition-colors duration-700">
+              <div className="space-y-1">
+                <h4 className="text-xl font-heading text-nomad-gold/60 hover-glow-white cursor-none" dir="rtl">
+                  {phase.urduTitle}
+                </h4>
+              </div>
+              <h3 className="text-lg md:text-3xl font-heading tracking-widest text-white/90 uppercase group-hover:text-nomad-gold transition-colors duration-700 leading-tight hover-glow-gold cursor-none">
                 {phase.title}
               </h3>
-              <p className="text-text-secondary leading-relaxed tracking-wide font-body text-sm md:text-base italic">
+              <p className="text-white/40 leading-relaxed tracking-wide font-body text-[13px] italic font-light">
                 {phase.content}
               </p>
             </motion.div>

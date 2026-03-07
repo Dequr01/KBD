@@ -33,6 +33,8 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+import SmoothScroll from "@/components/motion/SmoothScroll";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -41,8 +43,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${playfair.variable} ${manrope.variable}`}>
       <body className="bg-background text-foreground selection:bg-nomad-gold/30">
-        <div className="grain-overlay" />
-        {children}
+        <SmoothScroll>
+          {children}
+        </SmoothScroll>
       </body>
     </html>
   );
