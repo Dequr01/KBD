@@ -14,15 +14,14 @@ export const useLowPerfMode = () => {
         }
 
         // Heuristics:
-        // 1. Device memory < 4GB (if supported)
-        // 2. Hardware concurrency < 4
-        // 3. User preference for reduced motion
+        // Note: Brave masks deviceMemory as a low value (privacy protection).
+        // We NEVER use deviceMemory alone to gate 3D — only combined with mobile+cores.
         const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-        const memory = (navigator as any).deviceMemory || 8;
         const cores = navigator.hardwareConcurrency || 4;
         const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        if (memory < 4 || cores < 4 || prefersReducedMotion || (isMobile && memory < 6)) {
+        // Only disable 3D for genuine low-power devices (mobile with < 4 cores) or explicit reduced motion
+        if (prefersReducedMotion || (isMobile && cores < 4)) {
             setIsLowPerf(true);
         }
     }, []);
